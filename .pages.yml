@@ -1,0 +1,908 @@
+# Configurazione di Pages CMS (https://pagescms.org): cosa i volontari possono modificare.
+# Ogni pagina è un "file": si modifica, ma non si può creare né cancellare per sbaglio.
+media:
+  input: assets/images
+  output: /images
+settings:
+  content:
+    merge: true
+  commit:
+    identity: user
+content:
+- name: home
+  label: Home
+  type: file
+  path: content/_index.md
+  fields:
+  - name: title
+    label: Titolo della pagina
+    type: string
+    required: true
+  - name: apertura
+    label: Apertura (in cima alla pagina)
+    type: object
+    fields:
+    - name: titolo
+      label: Titolo
+      type: string
+    - name: testo
+      label: Testo
+      type: rich-text
+      options:
+        format: markdown
+    - name: immagine
+      label: Immagine
+      type: image
+    - name: alt
+      label: Descrizione dell'immagine (per chi non vede)
+      type: string
+    - name: pulsante
+      label: Pulsante
+      type: object
+      fields:
+      - name: testo
+        label: Testo del pulsante
+        type: string
+      - name: link
+        label: Link (es. /donare/)
+        type: string
+  - name: schede_titolo
+    label: Titolo delle schede
+    type: string
+  - name: schede
+    label: Schede con icona
+    type: object
+    list: true
+    fields:
+    - name: icona
+      label: Icona
+      type: select
+      options:
+        values:
+        - food
+        - population
+        - conditions
+        - clock
+        - gift
+        - euro
+        - economy
+    - name: titolo
+      label: Titolo
+      type: string
+    - name: testo
+      label: Testo
+      type: rich-text
+      options:
+        format: markdown
+  - name: sezioni
+    label: Sezioni con immagine
+    type: object
+    list: true
+    fields:
+    - name: titolo
+      label: Titolo
+      type: string
+    - name: testo
+      label: Testo
+      type: rich-text
+      options:
+        format: markdown
+    - name: immagine
+      label: Immagine
+      type: image
+    - name: alt
+      label: Descrizione dell'immagine
+      type: string
+    - name: immagine_a_sinistra
+      label: Immagine a sinistra
+      type: boolean
+    - name: pulsante
+      label: Pulsante
+      type: object
+      fields:
+      - name: testo
+        label: Testo del pulsante
+        type: string
+      - name: link
+        label: Link (es. /donare/)
+        type: string
+    - name: ancora
+      label: Ancora (lasciare vuoto)
+      type: string
+      hidden: true
+  - name: citazione
+    label: Citazione
+    type: object
+    fields:
+    - name: testo
+      label: Testo
+      type: text
+    - name: autore
+      label: Autore
+      type: string
+    - name: foto
+      label: Foto
+      type: image
+  - name: mostra_persone
+    label: Mostra le persone (elenco in "Persone")
+    type: boolean
+  - name: body
+    label: Testo in fondo alla pagina
+    type: rich-text
+    options:
+      format: markdown
+- name: donare
+  label: Donare
+  type: file
+  path: content/donare.md
+  fields:
+  - name: title
+    label: Titolo della pagina
+    type: string
+    required: true
+  - name: apertura
+    label: Apertura (in cima alla pagina)
+    type: object
+    fields:
+    - name: titolo
+      label: Titolo
+      type: string
+    - name: testo
+      label: Testo
+      type: rich-text
+      options:
+        format: markdown
+    - name: immagine
+      label: Immagine
+      type: image
+    - name: alt
+      label: Descrizione dell'immagine (per chi non vede)
+      type: string
+    - name: pulsante
+      label: Pulsante
+      type: object
+      fields:
+      - name: testo
+        label: Testo del pulsante
+        type: string
+      - name: link
+        label: Link (es. /donare/)
+        type: string
+  - name: schede_titolo
+    label: Titolo delle schede
+    type: string
+  - name: schede
+    label: Schede con icona
+    type: object
+    list: true
+    fields:
+    - name: icona
+      label: Icona
+      type: select
+      options:
+        values:
+        - food
+        - population
+        - conditions
+        - clock
+        - gift
+        - euro
+        - economy
+    - name: titolo
+      label: Titolo
+      type: string
+    - name: testo
+      label: Testo
+      type: rich-text
+      options:
+        format: markdown
+  - name: sezioni
+    label: Sezioni con immagine
+    type: object
+    list: true
+    fields:
+    - name: titolo
+      label: Titolo
+      type: string
+    - name: testo
+      label: Testo
+      type: rich-text
+      options:
+        format: markdown
+    - name: immagine
+      label: Immagine
+      type: image
+    - name: alt
+      label: Descrizione dell'immagine
+      type: string
+    - name: immagine_a_sinistra
+      label: Immagine a sinistra
+      type: boolean
+    - name: pulsante
+      label: Pulsante
+      type: object
+      fields:
+      - name: testo
+        label: Testo del pulsante
+        type: string
+      - name: link
+        label: Link (es. /donare/)
+        type: string
+    - name: ancora
+      label: Ancora (lasciare vuoto)
+      type: string
+      hidden: true
+  - name: citazione
+    label: Citazione
+    type: object
+    fields:
+    - name: testo
+      label: Testo
+      type: text
+    - name: autore
+      label: Autore
+      type: string
+    - name: foto
+      label: Foto
+      type: image
+  - name: mostra_persone
+    label: Mostra le persone (elenco in "Persone")
+    type: boolean
+  - name: body
+    label: Testo in fondo alla pagina
+    type: rich-text
+    options:
+      format: markdown
+- name: fare
+  label: Fare
+  type: file
+  path: content/fare.md
+  fields:
+  - name: title
+    label: Titolo della pagina
+    type: string
+    required: true
+  - name: apertura
+    label: Apertura (in cima alla pagina)
+    type: object
+    fields:
+    - name: titolo
+      label: Titolo
+      type: string
+    - name: testo
+      label: Testo
+      type: rich-text
+      options:
+        format: markdown
+    - name: immagine
+      label: Immagine
+      type: image
+    - name: alt
+      label: Descrizione dell'immagine (per chi non vede)
+      type: string
+    - name: pulsante
+      label: Pulsante
+      type: object
+      fields:
+      - name: testo
+        label: Testo del pulsante
+        type: string
+      - name: link
+        label: Link (es. /donare/)
+        type: string
+  - name: schede_titolo
+    label: Titolo delle schede
+    type: string
+  - name: schede
+    label: Schede con icona
+    type: object
+    list: true
+    fields:
+    - name: icona
+      label: Icona
+      type: select
+      options:
+        values:
+        - food
+        - population
+        - conditions
+        - clock
+        - gift
+        - euro
+        - economy
+    - name: titolo
+      label: Titolo
+      type: string
+    - name: testo
+      label: Testo
+      type: rich-text
+      options:
+        format: markdown
+  - name: sezioni
+    label: Sezioni con immagine
+    type: object
+    list: true
+    fields:
+    - name: titolo
+      label: Titolo
+      type: string
+    - name: testo
+      label: Testo
+      type: rich-text
+      options:
+        format: markdown
+    - name: immagine
+      label: Immagine
+      type: image
+    - name: alt
+      label: Descrizione dell'immagine
+      type: string
+    - name: immagine_a_sinistra
+      label: Immagine a sinistra
+      type: boolean
+    - name: pulsante
+      label: Pulsante
+      type: object
+      fields:
+      - name: testo
+        label: Testo del pulsante
+        type: string
+      - name: link
+        label: Link (es. /donare/)
+        type: string
+    - name: ancora
+      label: Ancora (lasciare vuoto)
+      type: string
+      hidden: true
+  - name: citazione
+    label: Citazione
+    type: object
+    fields:
+    - name: testo
+      label: Testo
+      type: text
+    - name: autore
+      label: Autore
+      type: string
+    - name: foto
+      label: Foto
+      type: image
+  - name: mostra_persone
+    label: Mostra le persone (elenco in "Persone")
+    type: boolean
+  - name: body
+    label: Testo in fondo alla pagina
+    type: rich-text
+    options:
+      format: markdown
+- name: chisiamo
+  label: Chi siamo
+  type: file
+  path: content/chisiamo.md
+  fields:
+  - name: title
+    label: Titolo della pagina
+    type: string
+    required: true
+  - name: apertura
+    label: Apertura (in cima alla pagina)
+    type: object
+    fields:
+    - name: titolo
+      label: Titolo
+      type: string
+    - name: testo
+      label: Testo
+      type: rich-text
+      options:
+        format: markdown
+    - name: immagine
+      label: Immagine
+      type: image
+    - name: alt
+      label: Descrizione dell'immagine (per chi non vede)
+      type: string
+    - name: pulsante
+      label: Pulsante
+      type: object
+      fields:
+      - name: testo
+        label: Testo del pulsante
+        type: string
+      - name: link
+        label: Link (es. /donare/)
+        type: string
+  - name: schede_titolo
+    label: Titolo delle schede
+    type: string
+  - name: schede
+    label: Schede con icona
+    type: object
+    list: true
+    fields:
+    - name: icona
+      label: Icona
+      type: select
+      options:
+        values:
+        - food
+        - population
+        - conditions
+        - clock
+        - gift
+        - euro
+        - economy
+    - name: titolo
+      label: Titolo
+      type: string
+    - name: testo
+      label: Testo
+      type: rich-text
+      options:
+        format: markdown
+  - name: sezioni
+    label: Sezioni con immagine
+    type: object
+    list: true
+    fields:
+    - name: titolo
+      label: Titolo
+      type: string
+    - name: testo
+      label: Testo
+      type: rich-text
+      options:
+        format: markdown
+    - name: immagine
+      label: Immagine
+      type: image
+    - name: alt
+      label: Descrizione dell'immagine
+      type: string
+    - name: immagine_a_sinistra
+      label: Immagine a sinistra
+      type: boolean
+    - name: pulsante
+      label: Pulsante
+      type: object
+      fields:
+      - name: testo
+        label: Testo del pulsante
+        type: string
+      - name: link
+        label: Link (es. /donare/)
+        type: string
+    - name: ancora
+      label: Ancora (lasciare vuoto)
+      type: string
+      hidden: true
+  - name: citazione
+    label: Citazione
+    type: object
+    fields:
+    - name: testo
+      label: Testo
+      type: text
+    - name: autore
+      label: Autore
+      type: string
+    - name: foto
+      label: Foto
+      type: image
+  - name: mostra_persone
+    label: Mostra le persone (elenco in "Persone")
+    type: boolean
+  - name: body
+    label: Testo in fondo alla pagina
+    type: rich-text
+    options:
+      format: markdown
+- name: privacy
+  label: Privacy
+  type: file
+  path: content/privacy.md
+  fields:
+  - name: title
+    label: Titolo della pagina
+    type: string
+    required: true
+  - name: apertura
+    label: Apertura (in cima alla pagina)
+    type: object
+    fields:
+    - name: titolo
+      label: Titolo
+      type: string
+    - name: testo
+      label: Testo
+      type: rich-text
+      options:
+        format: markdown
+    - name: immagine
+      label: Immagine
+      type: image
+    - name: alt
+      label: Descrizione dell'immagine (per chi non vede)
+      type: string
+    - name: pulsante
+      label: Pulsante
+      type: object
+      fields:
+      - name: testo
+        label: Testo del pulsante
+        type: string
+      - name: link
+        label: Link (es. /donare/)
+        type: string
+  - name: schede_titolo
+    label: Titolo delle schede
+    type: string
+  - name: schede
+    label: Schede con icona
+    type: object
+    list: true
+    fields:
+    - name: icona
+      label: Icona
+      type: select
+      options:
+        values:
+        - food
+        - population
+        - conditions
+        - clock
+        - gift
+        - euro
+        - economy
+    - name: titolo
+      label: Titolo
+      type: string
+    - name: testo
+      label: Testo
+      type: rich-text
+      options:
+        format: markdown
+  - name: sezioni
+    label: Sezioni con immagine
+    type: object
+    list: true
+    fields:
+    - name: titolo
+      label: Titolo
+      type: string
+    - name: testo
+      label: Testo
+      type: rich-text
+      options:
+        format: markdown
+    - name: immagine
+      label: Immagine
+      type: image
+    - name: alt
+      label: Descrizione dell'immagine
+      type: string
+    - name: immagine_a_sinistra
+      label: Immagine a sinistra
+      type: boolean
+    - name: pulsante
+      label: Pulsante
+      type: object
+      fields:
+      - name: testo
+        label: Testo del pulsante
+        type: string
+      - name: link
+        label: Link (es. /donare/)
+        type: string
+    - name: ancora
+      label: Ancora (lasciare vuoto)
+      type: string
+      hidden: true
+  - name: citazione
+    label: Citazione
+    type: object
+    fields:
+    - name: testo
+      label: Testo
+      type: text
+    - name: autore
+      label: Autore
+      type: string
+    - name: foto
+      label: Foto
+      type: image
+  - name: mostra_persone
+    label: Mostra le persone (elenco in "Persone")
+    type: boolean
+  - name: body
+    label: Testo in fondo alla pagina
+    type: rich-text
+    options:
+      format: markdown
+- name: statuto
+  label: Statuto
+  type: file
+  path: content/statuto.md
+  fields:
+  - name: title
+    label: Titolo della pagina
+    type: string
+    required: true
+  - name: apertura
+    label: Apertura (in cima alla pagina)
+    type: object
+    fields:
+    - name: titolo
+      label: Titolo
+      type: string
+    - name: testo
+      label: Testo
+      type: rich-text
+      options:
+        format: markdown
+    - name: immagine
+      label: Immagine
+      type: image
+    - name: alt
+      label: Descrizione dell'immagine (per chi non vede)
+      type: string
+    - name: pulsante
+      label: Pulsante
+      type: object
+      fields:
+      - name: testo
+        label: Testo del pulsante
+        type: string
+      - name: link
+        label: Link (es. /donare/)
+        type: string
+  - name: schede_titolo
+    label: Titolo delle schede
+    type: string
+  - name: schede
+    label: Schede con icona
+    type: object
+    list: true
+    fields:
+    - name: icona
+      label: Icona
+      type: select
+      options:
+        values:
+        - food
+        - population
+        - conditions
+        - clock
+        - gift
+        - euro
+        - economy
+    - name: titolo
+      label: Titolo
+      type: string
+    - name: testo
+      label: Testo
+      type: rich-text
+      options:
+        format: markdown
+  - name: sezioni
+    label: Sezioni con immagine
+    type: object
+    list: true
+    fields:
+    - name: titolo
+      label: Titolo
+      type: string
+    - name: testo
+      label: Testo
+      type: rich-text
+      options:
+        format: markdown
+    - name: immagine
+      label: Immagine
+      type: image
+    - name: alt
+      label: Descrizione dell'immagine
+      type: string
+    - name: immagine_a_sinistra
+      label: Immagine a sinistra
+      type: boolean
+    - name: pulsante
+      label: Pulsante
+      type: object
+      fields:
+      - name: testo
+        label: Testo del pulsante
+        type: string
+      - name: link
+        label: Link (es. /donare/)
+        type: string
+    - name: ancora
+      label: Ancora (lasciare vuoto)
+      type: string
+      hidden: true
+  - name: citazione
+    label: Citazione
+    type: object
+    fields:
+    - name: testo
+      label: Testo
+      type: text
+    - name: autore
+      label: Autore
+      type: string
+    - name: foto
+      label: Foto
+      type: image
+  - name: mostra_persone
+    label: Mostra le persone (elenco in "Persone")
+    type: boolean
+  - name: body
+    label: Testo in fondo alla pagina
+    type: rich-text
+    options:
+      format: markdown
+- name: credits
+  label: Credits
+  type: file
+  path: content/credits.md
+  fields:
+  - name: title
+    label: Titolo della pagina
+    type: string
+    required: true
+  - name: apertura
+    label: Apertura (in cima alla pagina)
+    type: object
+    fields:
+    - name: titolo
+      label: Titolo
+      type: string
+    - name: testo
+      label: Testo
+      type: rich-text
+      options:
+        format: markdown
+    - name: immagine
+      label: Immagine
+      type: image
+    - name: alt
+      label: Descrizione dell'immagine (per chi non vede)
+      type: string
+    - name: pulsante
+      label: Pulsante
+      type: object
+      fields:
+      - name: testo
+        label: Testo del pulsante
+        type: string
+      - name: link
+        label: Link (es. /donare/)
+        type: string
+  - name: schede_titolo
+    label: Titolo delle schede
+    type: string
+  - name: schede
+    label: Schede con icona
+    type: object
+    list: true
+    fields:
+    - name: icona
+      label: Icona
+      type: select
+      options:
+        values:
+        - food
+        - population
+        - conditions
+        - clock
+        - gift
+        - euro
+        - economy
+    - name: titolo
+      label: Titolo
+      type: string
+    - name: testo
+      label: Testo
+      type: rich-text
+      options:
+        format: markdown
+  - name: sezioni
+    label: Sezioni con immagine
+    type: object
+    list: true
+    fields:
+    - name: titolo
+      label: Titolo
+      type: string
+    - name: testo
+      label: Testo
+      type: rich-text
+      options:
+        format: markdown
+    - name: immagine
+      label: Immagine
+      type: image
+    - name: alt
+      label: Descrizione dell'immagine
+      type: string
+    - name: immagine_a_sinistra
+      label: Immagine a sinistra
+      type: boolean
+    - name: pulsante
+      label: Pulsante
+      type: object
+      fields:
+      - name: testo
+        label: Testo del pulsante
+        type: string
+      - name: link
+        label: Link (es. /donare/)
+        type: string
+    - name: ancora
+      label: Ancora (lasciare vuoto)
+      type: string
+      hidden: true
+  - name: citazione
+    label: Citazione
+    type: object
+    fields:
+    - name: testo
+      label: Testo
+      type: text
+    - name: autore
+      label: Autore
+      type: string
+    - name: foto
+      label: Foto
+      type: image
+  - name: mostra_persone
+    label: Mostra le persone (elenco in "Persone")
+    type: boolean
+  - name: body
+    label: Testo in fondo alla pagina
+    type: rich-text
+    options:
+      format: markdown
+- name: persone
+  label: Persone
+  type: file
+  path: data/persone.yml
+  fields:
+  - name: persone
+    label: Persone
+    type: object
+    list: true
+    fields:
+    - name: nome
+      label: Nome
+      type: string
+      required: true
+    - name: ruolo
+      label: Ruolo
+      type: string
+    - name: foto
+      label: Foto
+      type: image
+- name: associazione
+  label: Dati dell'associazione
+  type: file
+  path: data/associazione.yml
+  fields:
+  - name: nome
+    label: Nome
+    type: string
+  - name: missione
+    label: Frase nel piè di pagina
+    type: text
+  - name: indirizzo
+    label: Indirizzo
+    type: string
+  - name: citta
+    label: CAP e città
+    type: string
+  - name: codice_fiscale
+    label: Codice fiscale
+    type: string
+  - name: email
+    label: Email
+    type: string

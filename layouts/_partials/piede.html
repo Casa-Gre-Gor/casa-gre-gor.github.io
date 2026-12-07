@@ -1,0 +1,16 @@
+{{- $a := site.Data.associazione -}}
+<footer class="piede">
+  <div class="contenitore piede-interno">
+    <p class="missione">{{ $a.missione }}</p>
+    <div>
+      <p>{{ $a.nome }}<br>C.F. {{ $a.codice_fiscale }}</p>
+      <address>{{ $a.indirizzo }}<br>{{ $a.citta }}</address>
+    </div>
+    <div>
+      <p><a href="mailto:{{ $a.email }}">{{ $a.email }}</a></p>
+      <p><a href="{{ "privacy/" | relURL }}">Informativa Privacy</a></p>
+      <p><a href="{{ "statuto/" | relURL }}">Statuto</a></p>
+      <p><a href="{{ "credits/" | relURL }}">Credits</a></p>
+    </div>
+  </div>
+</footer>

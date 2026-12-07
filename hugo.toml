@@ -1,0 +1,47 @@
+baseURL = "https://casagregor.org/"
+languageCode = "it-IT"
+defaultContentLanguage = "it"
+title = "Casa Gre.Gor."
+timeZone = "Europe/Rome"
+enableRobotsTXT = true
+# niente feed RSS, etichette e categorie: il sito per ora ha solo pagine
+disableKinds = ["taxonomy", "term", "rss"]
+
+[params]
+  description = "Associazione di Promozione Sociale della comunità di Goretti e Greco"
+
+[menus]
+  [[menus.main]]
+    name = "Donare"
+    pageRef = "/donare"
+    weight = 1
+  [[menus.main]]
+    name = "Fare"
+    pageRef = "/fare"
+    weight = 2
+  [[menus.main]]
+    name = "Chi Siamo"
+    pageRef = "/chisiamo"
+    weight = 3
+
+[markup.goldmark.renderer]
+  # i testi scritti con Pages CMS possono contenere un po' di HTML (es. <br>)
+  unsafe = true
+
+# Le immagini stanno in assets/images, dove Pages CMS salva quelle caricate:
+# Hugo le ridimensiona per le pagine, e le pubblica anche così come sono in /images/
+# (per le immagini inserite dentro un testo).
+[module]
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "assets/images"
+    target = "static/images"
+
+[imaging]
+  quality = 82
+  resampleFilter = "Lanczos"

@@ -1,0 +1,75 @@
+{{- /* Il contenuto di una pagina, nell'ordine:
+     apertura · schede · sezioni · citazione · persone · testo libero.
+     Ogni parte compare solo se è compilata nel front matter (o in Pages CMS). */ -}}
+
+{{- /* titolo della pagina per lettori di schermo e motori di ricerca, se l'apertura non ne ha uno */ -}}
+{{- if not (and .Params.apertura .Params.apertura.titolo) }}<h1 class="solo-lettori">{{ .Title }}</h1>{{ end }}
+
+{{- with .Params.apertura }}
+<section class="contenitore blocco{{ if .immagine }} colonne{{ end }} apertura">
+  <div class="testo">
+    {{ with .titolo }}<h1>{{ . }}</h1>{{ end }}
+    {{ with .testo }}<div class="testo-libero">{{ . | markdownify }}</div>{{ end }}
+    {{ with .pulsante }}{{ if and .testo .link }}<p class="pulsante"><a href="{{ .link }}">{{ .testo }}</a></p>{{ end }}{{ end }}
+  </div>
+  {{ with .immagine }}<div class="figura">{{ partial "immagine.html" (dict "src" . "alt" ($.Params.apertura.alt | default "")) }}</div>{{ end }}
+</section>
+{{- end }}
+
+{{- with .Params.schede }}
+<section class="contenitore blocco">
+  {{ with $.Params.schede_titolo }}<h2 class="centrato">{{ . }}</h2>{{ end }}
+  <ul class="schede">
+    {{ range . }}
+    <li>
+      {{ with .icona }}{{ with resources.Get (printf "icone/%s.svg" .) }}<span class="icona">{{ .Content | safeHTML }}</span>{{ end }}{{ end }}
+      {{ with .titolo }}<h3>{{ . }}</h3>{{ end }}
+      {{ with .testo }}<div class="testo-libero">{{ . | markdownify }}</div>{{ end }}
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{- end }}
+
+{{- range .Params.sezioni }}{{ $s := . }}
+<section class="contenitore blocco{{ if .immagine }} colonne{{ if .immagine_a_sinistra }} immagine-sinistra{{ end }}{{ end }}"{{ with .ancora }} id="{{ . }}"{{ end }}>
+  <div class="testo">
+    {{ with .titolo }}<h2>{{ . }}</h2>{{ end }}
+    {{ with .testo }}<div class="testo-libero">{{ . | markdownify }}</div>{{ end }}
+    {{ with .pulsante }}{{ if and .testo .link }}<p class="pulsante"><a href="{{ .link }}">{{ .testo }}</a></p>{{ end }}{{ end }}
+  </div>
+  {{ with .immagine }}<div class="figura">{{ partial "immagine.html" (dict "src" . "alt" ($s.alt | default "")) }}</div>{{ end }}
+</section>
+{{- end }}
+
+{{- with .Params.citazione }}{{ if .testo }}
+<section class="contenitore blocco">
+  <figure class="citazione">
+    <blockquote>{{ .testo | markdownify }}</blockquote>
+    <figcaption>
+      {{ with .foto }}{{ partial "immagine.html" (dict "src" . "alt" "" "larghezza" 140) }}{{ end }}
+      <strong>{{ .autore }}</strong>
+    </figcaption>
+  </figure>
+</section>
+{{ end }}{{- end }}
+
+{{- if .Params.mostra_persone }}{{ with site.Data.persone.persone }}
+<section class="contenitore blocco">
+  <ul class="persone">
+    {{ range . }}
+    <li>
+      <span class="ritratto">{{ partial "immagine.html" (dict "src" (.foto | default "/images/simbolocasagregor.png") "alt" "" "larghezza" 300) }}</span>
+      <span class="nome">{{ .nome }}</span>
+      <span class="ruolo">{{ .ruolo }}</span>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}{{- end }}
+
+{{- with .Content }}
+<section class="contenitore blocco">
+  <div class="testo-libero testo-lungo">{{ . }}</div>
+</section>
+{{- end }}

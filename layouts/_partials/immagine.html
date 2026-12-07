@@ -1,0 +1,13 @@
+{{- /* Un'immagine ridimensionata da Hugo.
+     Parametri (dict): "src" il percorso come lo scrive Pages CMS (/images/nome.jpg),
+     "alt" il testo alternativo, "larghezza" in pixel (predefinita 800), "classe" facoltativa.
+     Se l'immagine non è in assets/images (per esempio un indirizzo esterno), la usa così com'è. */ -}}
+{{- $src := .src -}}
+{{- $larghezza := .larghezza | default 800 -}}
+{{- with resources.Get (strings.TrimPrefix "/" $src) -}}
+  {{- $r := . -}}
+  {{- if gt .Width $larghezza }}{{ $r = .Resize (printf "%dx webp" $larghezza) }}{{ else }}{{ $r = .Resize (printf "%dx webp" .Width) }}{{ end -}}
+  <img src="{{ $r.RelPermalink }}" width="{{ $r.Width }}" height="{{ $r.Height }}" alt="{{ $.alt }}" loading="lazy"{{ with $.classe }} class="{{ . }}"{{ end }}>
+{{- else -}}
+  <img src="{{ $src }}" alt="{{ .alt }}" loading="lazy"{{ with .classe }} class="{{ . }}"{{ end }}>
+{{- end -}}

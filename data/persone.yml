@@ -1,0 +1,56 @@
+# Le persone mostrate nella pagina Chi siamo, nell'ordine in cui compaiono.
+persone:
+  - nome: Antonio Dallera
+    ruolo: Responsabile del Banco Alimentare
+    foto: /images/persone/banco-alimentare.png
+  - nome: Antonio Villa
+    ruolo: Fondatore e Vicepresidente
+    foto: /images/persone/antonio-villa.jpg
+  - nome: Bianca Aldanese
+    ruolo: Fondatore
+    foto: /images/persone/bianca-aldanese.jpg
+  - nome: Ebe Moretti
+    ruolo: Fondatore
+    foto: /images/persone/ebe-moretti.jpg
+  - nome: Emanuela Sasso
+    ruolo: Responsabile del Mantello di San Martino
+    foto: /images/persone/emanuela-sasso.jpg
+  - nome: Emanuele Cisbani
+    ruolo: Fondatore e Presidente
+    foto: /images/persone/emanuele-cisbani.jpg
+  - nome: Fabia Abramo
+    ruolo: Tesoriere
+    foto: /images/persone/fabia-abramo.jpg
+  - nome: Federico Dissette
+    ruolo: Fondatore e Segretario
+    foto: /images/persone/federico-dissette.jpg
+  - nome: Franco Gravellone
+    ruolo: Fondatore
+    foto: /images/persone/franco-gravellone.jpg
+  - nome: Giacomo Capodiferro
+    ruolo: Fondatore
+    foto: /images/persone/giacomo-capodiferro.jpg
+  - nome: Giancarlo Sprenger
+    ruolo: Fondatore
+    foto: /images/persone/giancarlo-sprenger.png
+  - nome: Giuseppina Capra
+    ruolo: Fondatore e Consigliere
+    foto: /images/persone/giuseppina-capra.jpg
+  - nome: Irene Franco
+    ruolo: Fondatore e Consigliere
+    foto: /images/persone/irene-franco.jpg
+  - nome: Luciano Cattaneo
+    ruolo: Fondatore
+    foto: /images/persone/luciano-cattaneo.jpg
+  - nome: Marco Bregni
+    ruolo: Responsabile del Centro di Ascolto
+    foto: /images/persone/marco-bregni.jpg
+  - nome: Roberto Colombi
+    ruolo: Fondatore
+    foto: /images/persone/roberto-colombi.jpg
+  - nome: Sergio Pirani
+    ruolo: Fondatore
+    foto: /images/persone/sergio-pirani.jpg
+  - nome: Vittorio Mondellini
+    ruolo: Fondatore e Consigliere
+    foto: /images/persone/vittorio-mondellini.jpg

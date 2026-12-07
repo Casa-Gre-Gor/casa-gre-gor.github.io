@@ -1,0 +1,16 @@
+{{- /* Descrizione e anteprima per motori di ricerca, social e app di messaggistica */ -}}
+{{- $descr := .Description | default site.Params.description -}}
+{{- with .Params.apertura }}{{ with .testo }}{{ $descr = . | markdownify | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 200 }}{{ end }}{{ end -}}
+{{- $img := resources.Get "images/simbolocasagregor.png" -}}
+{{- with .Params.apertura }}{{ with .immagine }}{{ with resources.Get (strings.TrimPrefix "/" .) }}{{ $img = . }}{{ end }}{{ end }}{{ end -}}
+{{- $img = $img.Resize "1200x jpg" -}}
+<meta name="description" content="{{ $descr }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:locale" content="it_IT">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}">
+<meta property="og:description" content="{{ $descr }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $img.Permalink }}">
+<meta name="twitter:card" content="summary_large_image">
