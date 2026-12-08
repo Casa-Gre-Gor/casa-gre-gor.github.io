@@ -1,11 +1,14 @@
 ---
 title: Lettera ai sostenitori 2026
 date: 2026-06-09
-descrizione: Nel 2025 abbiamo ricevuto 26.711 € tra donazioni e 5x1000 e ne abbiamo spesi 21.837 per sostenere le persone in difficoltà.
+descrizione: >-
+  Nel 2025 abbiamo ricevuto 26.711 € tra donazioni, 5x1000 e quote associative e
+  ne abbiamo spesi 21.837 per sostenere le persone in difficoltà.
 immagine: /images/spese-beneficenza-2018-2025.png
-alt: Grafico a barre della destinazione delle spese per beneficenza dal 2018 al 2025
+alt: >-
+  Grafico a barre della destinazione delle spese per beneficenza dal 2018 al
+  2025
 ---
-
 *Milano, 9 giugno 2026*
 
 Cara/o amica/o,<br>
