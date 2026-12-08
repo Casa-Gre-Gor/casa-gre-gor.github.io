@@ -21,6 +21,7 @@ content:
     fields:
     - title
     - date
+    - draft
     primary: title
     sort:
     - date
@@ -37,6 +38,9 @@ content:
     label: Data
     type: date
     required: true
+  - name: draft
+    label: Bozza (non pubblicata sul sito)
+    type: boolean
   - name: descrizione
     label: Riassunto (una o due frasi, compare nell'elenco)
     type: text
