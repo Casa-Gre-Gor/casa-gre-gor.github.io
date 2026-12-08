@@ -1,10 +1,9 @@
-# Le persone mostrate nella pagina Chi siamo, nell'ordine in cui compaiono.
 persone:
   - nome: Antonio Dallera
     ruolo: Responsabile del Banco Alimentare
     foto: /images/persone/banco-alimentare.png
   - nome: Antonio Villa
-    ruolo: Fondatore e Vicepresidente
+    ruolo: Fondatore
     foto: /images/persone/antonio-villa.jpg
   - nome: Bianca Aldanese
     ruolo: Fondatore
@@ -52,5 +51,5 @@ persone:
     ruolo: Fondatore
     foto: /images/persone/sergio-pirani.jpg
   - nome: Vittorio Mondellini
-    ruolo: Fondatore e Consigliere
+    ruolo: Fondatore
     foto: /images/persone/vittorio-mondellini.jpg
