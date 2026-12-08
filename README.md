@@ -7,9 +7,12 @@ I testi si modificano dal browser (anche dal telefono) con [Pages CMS](https://a
 
 1. Andare su <https://app.pagescms.org/> ed entrare (con l'email dell'invito oppure con GitHub).
 2. Scegliere il sito **casa-gre-gor.github.io**.
-3. A sinistra ci sono le pagine (Home, Donare, Fare, Chi siamo, Privacy, Statuto, Credits),
+3. A sinistra ci sono le **Notizie**, le pagine (Home, Donare, Fare, Chi siamo, Privacy, Statuto, Credits),
    l'elenco delle **Persone** e i **Dati dell'associazione** (quelli del piè di pagina).
 4. Modificare e premere **Save**. Dopo un paio di minuti la modifica è online.
+
+Per una nuova notizia: **Notizie → Add an entry**, poi titolo, data, un riassunto di una o due frasi,
+un'immagine (con la sua descrizione) e il testo. Nel testo si possono inserire anche altre immagini.
 
 Ogni pagina è fatta di parti, tutte facoltative: una parte vuota semplicemente non compare.
 
@@ -73,8 +76,12 @@ non ha bisogno di un account GitHub. Le sue modifiche risultano fatte da lui nel
 
 Il menu (Donare, Fare, Chi Siamo) è in `hugo.toml`, sezione `[menus]`.
 
-### Le notizie (in futuro)
+### Le notizie
 
-Per aggiungere le notizie servirà: una cartella `content/notizie/`, un layout per l'elenco e per
-la singola notizia, una voce nel menu e una *collection* in `.pages.yml` (lì sì che i volontari
-potranno creare nuovi file). Tolta `rss` da `disableKinds` in `hugo.toml`, ci sarà anche il feed.
+- Sono in `content/notizie/`, un file per notizia; in Pages CMS sono la voce **Notizie**,
+  dove i volontari possono anche crearne di nuove (il nome del file viene dal titolo).
+- Elenco: `/notizie/` (layout `layouts/section.html`), 12 per pagina dalla più recente.
+  Singola notizia: `layouts/notizie/page.html`, con in fondo il riquadro «Come donare».
+- In home le ultime 3 compaiono se è attivo *Mostra le ultime 3 notizie* (`mostra_notizie: true`).
+- Feed RSS: `/notizie/index.xml` (`layouts/section.rss.xml`).
+- Il *Riassunto* e l'*Immagine* di una notizia servono per l'elenco e per le anteprime nelle condivisioni.

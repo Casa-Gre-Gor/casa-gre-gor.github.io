@@ -1,0 +1,13 @@
+{{- /* Elenco di notizie come schede: immagine, data, titolo, descrizione. Riceve una lista di pagine. */ -}}
+<ul class="notizie">
+  {{ range . }}
+  <li>
+    <a href="{{ .RelPermalink }}">
+      {{ with .Params.immagine }}<span class="notizia-immagine">{{ partial "immagine.html" (dict "src" . "alt" "" "larghezza" 600) }}</span>{{ end }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+      <span class="notizia-titolo">{{ .Title }}</span>
+    </a>
+    {{ with .Params.descrizione }}<p>{{ . }}</p>{{ end }}
+  </li>
+  {{ end }}
+</ul>

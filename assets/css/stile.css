@@ -130,3 +130,22 @@ h3 { font-size: 1.5rem; margin: 1rem 0 .6rem; }
 .piede p, .piede address { margin: 0 0 .4rem; font-style: normal; }
 .piede a { color: #bdbdbd; }
 .piede a:hover { color: #fff; }
+
+/* notizie */
+.notizie { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 2.5rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+.notizie a { display: block; color: var(--testo); text-decoration: none; }
+.notizie a:hover .notizia-titolo { color: var(--verde-scuro); }
+.notizia-immagine { display: block; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--linea); border-radius: 4px; background: #fff; }
+.notizia-immagine img { width: 100%; height: 100%; object-fit: contain; }
+.notizie time, .notizia .data { display: block; margin-top: .8rem; color: var(--testo-tenue); font-size: .9rem; }
+.notizia-titolo { display: block; font-size: 1.35rem; line-height: 1.3; margin-top: .2rem; }
+.notizie p { margin: .5rem 0 0; color: var(--testo-tenue); }
+.pulsante.centrato { text-align: center; margin-top: 2.5rem; }
+.paginazione { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; }
+.rss { margin-top: 2.5rem; font-size: .95rem; }
+.notizia h1 { margin-bottom: .3rem; }
+.notizia .data { margin: 0 0 2rem; }
+.notizia .indietro { margin: 0 0 1.5rem; font-size: .95rem; }
+.testo-lungo img { display: block; margin: 1.5rem 0; border: 1px solid var(--linea); border-radius: 4px; }
+.sostieni { max-width: 48rem; margin-top: 3rem; padding: 1.5rem; border-radius: 4px; background: #f1f8f7; }
+.sostieni p { margin: 0; }

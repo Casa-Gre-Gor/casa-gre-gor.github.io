@@ -4,8 +4,16 @@ defaultContentLanguage = "it"
 title = "Casa Gre.Gor."
 timeZone = "Europe/Rome"
 enableRobotsTXT = true
-# niente feed RSS, etichette e categorie: il sito per ora ha solo pagine
-disableKinds = ["taxonomy", "term", "rss"]
+# niente etichette e categorie
+disableKinds = ["taxonomy", "term"]
+
+# il feed RSS c'è solo per le notizie (/notizie/index.xml)
+[outputs]
+  home = ["html"]
+  section = ["html", "rss"]
+
+[pagination]
+  pagerSize = 12
 
 [params]
   description = "Associazione di Promozione Sociale della comunità di Goretti e Greco"
@@ -23,6 +31,10 @@ disableKinds = ["taxonomy", "term", "rss"]
     name = "Chi Siamo"
     pageRef = "/chisiamo"
     weight = 3
+  [[menus.main]]
+    name = "Notizie"
+    pageRef = "/notizie"
+    weight = 4
 
 [markup.goldmark.renderer]
   # i testi scritti con Pages CMS possono contenere un po' di HTML (es. <br>)

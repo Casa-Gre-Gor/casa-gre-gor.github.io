@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section class="contenitore blocco">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="testo-libero">{{ . }}</div>{{ end }}
+  {{ $pag := .Paginate .Pages.ByDate.Reverse }}
+  {{ partial "elenco-notizie.html" $pag.Pages }}
+  {{ if gt $pag.TotalPages 1 }}
+  <nav class="paginazione" aria-label="Altre pagine di notizie">
+    {{ with $pag.Prev }}<a href="{{ .URL }}">← Più recenti</a>{{ end }}
+    <span>Pagina {{ $pag.PageNumber }} di {{ $pag.TotalPages }}</span>
+    {{ with $pag.Next }}<a href="{{ .URL }}">Meno recenti →</a>{{ end }}
+  </nav>
+  {{ end }}
+  {{ with .OutputFormats.Get "rss" }}<p class="rss"><a href="{{ .RelPermalink }}">Segui le notizie con un lettore RSS</a></p>{{ end }}
+</section>
+{{ end }}

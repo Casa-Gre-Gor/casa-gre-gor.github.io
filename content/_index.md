@@ -32,4 +32,5 @@ citazione:
   testo: A volte è difficile fare la scelta giusta perché o sei roso dai morsi della coscienza o da quelli della fame.
   autore: Antonio De Curtis, in arte Totò
   foto: /images/AntonioDeCurtisFoto.jpg
+mostra_notizie: true
 ---

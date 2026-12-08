@@ -1,14 +1,22 @@
 {{- /* Descrizione e anteprima per motori di ricerca, social e app di messaggistica */ -}}
 {{- $descr := .Description | default site.Params.description -}}
 {{- with .Params.apertura }}{{ with .testo }}{{ $descr = . | markdownify | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 200 }}{{ end }}{{ end -}}
+{{- with .Params.descrizione }}{{ $descr = . }}{{ end -}}
 {{- $img := resources.Get "images/simbolocasagregor.png" -}}
+{{- with .Params.immagine }}{{ with resources.Get (strings.TrimPrefix "/" .) }}{{ $img = . }}{{ end }}{{ end -}}
 {{- with .Params.apertura }}{{ with .immagine }}{{ with resources.Get (strings.TrimPrefix "/" .) }}{{ $img = . }}{{ end }}{{ end }}{{ end -}}
 {{- $img = $img.Resize "1200x jpg" -}}
 <meta name="description" content="{{ $descr }}">
 <link rel="canonical" href="{{ .Permalink }}">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:locale" content="it_IT">
+{{- if and .IsPage (eq .Section "notizie") }}
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02" }}">
+{{- else }}
 <meta property="og:type" content="website">
+{{- end }}
+{{ with site.GetPage "/notizie" }}{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="Notizie di {{ site.Title }}" href="{{ .Permalink }}">{{ end }}{{ end }}
 <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}">
 <meta property="og:description" content="{{ $descr }}">
 <meta property="og:url" content="{{ .Permalink }}">

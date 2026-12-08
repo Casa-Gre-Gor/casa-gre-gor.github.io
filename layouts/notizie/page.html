@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article class="contenitore blocco notizia">
+  <p class="indietro"><a href="{{ .Parent.RelPermalink }}">← Tutte le notizie</a></p>
+  <h1>{{ .Title }}</h1>
+  <p class="data"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>
+  <div class="testo-libero testo-lungo">{{ .Content }}</div>
+  <aside class="sostieni">
+    <p>Vuoi sostenere Casa Gre.Gor. con il 5x1000, una donazione o un po' del tuo tempo?</p>
+    <p class="pulsante"><a href="{{ "donare/" | relURL }}">Come donare</a></p>
+  </aside>
+</article>
+{{ end }}

@@ -43,6 +43,14 @@
 </section>
 {{ end }}{{- end }}
 
+{{- if .Params.mostra_notizie }}{{ with site.GetPage "/notizie" }}{{ with first 3 .Pages.ByDate.Reverse }}
+<section class="contenitore blocco">
+  <h2 class="centrato">Ultime notizie</h2>
+  {{ partial "elenco-notizie.html" . }}
+  <p class="pulsante centrato"><a href="{{ "notizie/" | relURL }}">Tutte le notizie</a></p>
+</section>
+{{ end }}{{ end }}{{- end }}
+
 {{- with .Params.citazione }}{{ if .testo }}
 <section class="contenitore blocco">
   <figure class="citazione">

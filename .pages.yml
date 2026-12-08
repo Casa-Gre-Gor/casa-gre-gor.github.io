@@ -1,5 +1,6 @@
 # Configurazione di Pages CMS (https://pagescms.org): cosa i volontari possono modificare.
 # Ogni pagina è un "file": si modifica, ma non si può creare né cancellare per sbaglio.
+# Le notizie invece sono una "collection": i volontari possono crearne di nuove.
 media:
   input: assets/images
   output: /images
@@ -9,6 +10,47 @@ settings:
   commit:
     identity: user
 content:
+- name: notizie
+  label: Notizie
+  type: collection
+  path: content/notizie
+  filename: '{primary}.md'
+  exclude:
+  - _index.md
+  view:
+    fields:
+    - title
+    - date
+    primary: title
+    sort:
+    - date
+    - title
+    default:
+      sort: date
+      order: desc
+  fields:
+  - name: title
+    label: Titolo
+    type: string
+    required: true
+  - name: date
+    label: Data
+    type: date
+    required: true
+  - name: descrizione
+    label: Riassunto (una o due frasi, compare nell'elenco)
+    type: text
+  - name: immagine
+    label: Immagine dell'elenco e delle condivisioni
+    type: image
+  - name: alt
+    label: Descrizione dell'immagine
+    type: string
+  - name: body
+    label: Testo
+    type: rich-text
+    options:
+      format: markdown
 - name: home
   label: Home
   type: file
@@ -123,6 +165,9 @@ content:
     - name: foto
       label: Foto
       type: image
+  - name: mostra_notizie
+    label: Mostra le ultime 3 notizie
+    type: boolean
   - name: mostra_persone
     label: Mostra le persone (elenco in "Persone")
     type: boolean
