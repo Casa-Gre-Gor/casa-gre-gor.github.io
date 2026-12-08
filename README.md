@@ -53,6 +53,8 @@ Le immagini stanno in `assets/images` e sono pubblicate anche così come sono in
 (vedi i `module.mounts` in `hugo.toml`): le pagine usano versioni ridimensionate in WebP,
 mentre un'immagine inserita dentro un testo funziona con il suo percorso `/images/nome.jpg`.
 
+Le persone della sezione "Chi Siamo" compaiono in ordine alfabetico da sole: un nuovo nome si può aggiungere in fondo.
+
 ### Provare in locale
 
 ```bash

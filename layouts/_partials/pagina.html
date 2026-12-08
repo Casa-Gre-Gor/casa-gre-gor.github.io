@@ -54,7 +54,7 @@
 </section>
 {{ end }}{{- end }}
 
-{{- if .Params.mostra_persone }}{{ with site.Data.persone.persone }}
+{{- if .Params.mostra_persone }}{{ with sort site.Data.persone.persone "nome" }}
 <section class="contenitore blocco">
   <ul class="persone">
     {{ range . }}
